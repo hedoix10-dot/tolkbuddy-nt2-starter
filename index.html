@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Code: MIT. Lesson text: CC BY 4.0, Robert Kubowicz / HeDoiX. See README.md. -->
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Przy kasie z HeDim | TolkBuddy NT2 Starter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14141e;color:#f8f6ff;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100% - 2rem,44rem);margin:2rem auto 4rem}section{background:#24243a;border:1px solid #494762;padding:1.15rem;border-radius:1rem;margin:1rem 0}
+h1,h2{line-height:1.2}h1{font-size:clamp(2rem,7vw,3.8rem);margin:.3em 0}h2{font-size:1.4rem;margin-top:0}
+small,a{color:#8fe8de}small{font-weight:700;letter-spacing:.08em}p{margin:.65em 0}
+button{color:#17111f;background:#ffe06a;border:0;border-radius:.65rem;min-height:44px;padding:.65rem 1rem;font:inherit;font-weight:700;cursor:pointer}
+summary,label{cursor:pointer}label{display:block;min-height:44px;padding:.25rem 0}
+:focus-visible{outline:2px solid #8fe8de;outline-offset:3px}fieldset{border:0;padding:0;margin:0}legend{font-weight:700}output{display:block;margin-top:.7rem;min-height:1.6em}
+</style>
+<main>
+<header><small>TOLKBUDDY · NT2 STARTER · A1</small><h1>Przy kasie z HeDim</h1><p>Przećwicz trzy rzeczy: reakcję przy kasie, prośbę o paragon i płatność kartą.</p></header>
+<section aria-labelledby="dialog"><h2 id="dialog">1. Przeczytaj dialog na głos</h2>
+<p lang="nl"><strong>Kassamedewerker:</strong> Goedemiddag! Wilt u een bonnetje?</p>
+<p lang="nl"><strong>HeDi:</strong> Ja, graag. Kan ik pinnen?</p>
+<p lang="nl"><strong>Kassamedewerker:</strong> Ja, natuurlijk. Fijne dag!</p>
+<details><summary>Pokaż tłumaczenie</summary><p><strong>Kasjer:</strong> Dzień dobry! Czy chce Pan paragon?</p><p><strong>HeDi:</strong> Tak, poproszę. Czy mogę zapłacić kartą?</p><p><strong>Kasjer:</strong> Tak, oczywiście. Miłego dnia!</p></details>
+</section>
+<section aria-labelledby="practice"><h2 id="practice">2. Wybierz odpowiedź</h2>
+<form id="quiz"><fieldset><legend>Słyszysz: <span lang="nl">Wilt u een bonnetje?</span> Chcesz paragon. Co odpowiesz?</legend>
+<label lang="nl"><input type="radio" name="answer" value="no" required> Nee, bedankt.</label>
+<label lang="nl"><input type="radio" name="answer" value="yes" required> Ja, graag.</label>
+<label lang="nl"><input type="radio" name="answer" value="bye" required> Tot ziens.</label>
+</fieldset><details><summary>Wskazówka językowa</summary><p><span lang="nl">Wilt u …?</span> to uprzejme „Czy chce Pan/Pani…?”. <span lang="nl">Graag</span> w krótkiej odpowiedzi znaczy tu „chętnie” lub „poproszę”.</p></details>
+<p><button>Sprawdź odpowiedź</button></p><output id="result" aria-live="polite"></output></form>
+<noscript><details><summary>Odpowiedź bez JavaScriptu</summary><p><span lang="nl">Ja, graag.</span> oznacza „Tak, poproszę”.</p></details></noscript></section>
+<section aria-labelledby="real"><h2 id="real">3. Spróbuj w prawdziwym sklepie</h2><p>Jeśli kasjer nie zaproponuje paragonu, użyj jednego zdania: <strong lang="nl">Mag ik het bonnetje?</strong> („Czy mogę prosić o paragon?”).</p></section>
+</main>
+<script>
+document.querySelector('#quiz').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const answer = new FormData(event.currentTarget).get('answer');
+  const feedback = {
+    yes: 'Dobrze! „Ja, graag” znaczy „Tak, poproszę”.',
+    no: '„Nee, bedankt” to „Nie, dziękuję”. Spróbuj jeszcze raz.',
+    bye: '„Tot ziens” to „Do widzenia”. Tu chodzi o paragon.',
+  };
+  document.querySelector('#result').textContent = feedback[answer] ?? 'Wybierz odpowiedź.';
+});
+</script>
+</html>
